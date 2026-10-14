@@ -1,0 +1,29 @@
+# ── Ren'Py 编译产物与运行时缓存 ──────────────────────────────
+*.rpyc
+*.rpyb
+*.rpymc
+cache/
+game/cache/
+
+# ── 玩家个人数据：绝不外发 ───────────────────────────────────
+saves/
+persistent/
+game/saves/
+game/persistent/
+
+# ── 开发期文件 ──────────────────────────────────────────────
+testcases.rpy
+testcases.rpyc
+log.txt
+log_prev.txt
+errors.txt
+traceback.txt
+
+# ── 密钥与构建配置 ──────────────────────────────────────────
+*.keystore
+project.json
+android.json
+bundle.keystore
+
+# ── 临时脚本 ────────────────────────────────────────────────
+_*.py

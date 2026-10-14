@@ -1,0 +1,259 @@
+{
+  "license_note": "Kenney CC0 1.0（UI 4 条 + 干栏木栈道 1 条）；场景音效换为 Mixkit Free License（允许商用、无需署名）。授权无法自证的一律不装。",
+  "source_note": "quality=placeholder 的条目是用通用游戏音效硬凑的，与河姆渡的材质/年代感不吻合。2026-10-01 起：溪水与祭祀鼓已换成 Mixkit 实录素材（quality=sourced）；其余 8 条因素材授权无法自证、暂留 Kenney 占位。",
+  "tracks": [
+    {
+      "key": "sfx_ui_tab",
+      "out_file": "sfx_ui_tab.ogg",
+      "use": "Tab 栏切换",
+      "layer": "UI",
+      "quality": "final",
+      "pack": "kenney-interface-sounds",
+      "src_file": "click_002.ogg",
+      "licenses": [
+        "CC0 1.0"
+      ],
+      "author": "Kenney",
+      "url": "https://kenney.nl/assets/interface-sounds",
+      "size_kb": 4.2
+    },
+    {
+      "key": "sfx_ui_equip",
+      "out_file": "sfx_ui_equip.ogg",
+      "use": "背包装备",
+      "layer": "UI",
+      "quality": "final",
+      "pack": "kenney-interface-sounds",
+      "src_file": "drop_002.ogg",
+      "licenses": [
+        "CC0 1.0"
+      ],
+      "author": "Kenney",
+      "url": "https://kenney.nl/assets/interface-sounds",
+      "size_kb": 6.3
+    },
+    {
+      "key": "sfx_ui_gift",
+      "out_file": "sfx_ui_gift.ogg",
+      "use": "收礼 / 好感上升",
+      "layer": "UI",
+      "quality": "final",
+      "pack": "kenney-interface-sounds",
+      "src_file": "confirmation_004.ogg",
+      "licenses": [
+        "CC0 1.0"
+      ],
+      "author": "Kenney",
+      "url": "https://kenney.nl/assets/interface-sounds",
+      "size_kb": 12.1
+    },
+    {
+      "key": "sfx_ui_close",
+      "out_file": "sfx_ui_close.ogg",
+      "use": "关闭面板",
+      "layer": "UI",
+      "quality": "final",
+      "pack": "kenney-interface-sounds",
+      "src_file": "close_002.ogg",
+      "licenses": [
+        "CC0 1.0"
+      ],
+      "author": "Kenney",
+      "url": "https://kenney.nl/assets/interface-sounds",
+      "size_kb": 14.4
+    },
+    {
+      "key": "sfx_footstep_wood",
+      "out_file": "sfx_footstep_wood.ogg",
+      "use": "干栏木栈道行走",
+      "layer": "场景",
+      "quality": "final",
+      "pack": "kenney-impact-sounds",
+      "src_file": "footstep_wood_001.ogg",
+      "licenses": [
+        "CC0 1.0"
+      ],
+      "author": "Kenney",
+      "url": "https://kenney.nl/assets/impact-sounds",
+      "size_kb": 5.8
+    },
+    {
+      "key": "sfx_water_lap",
+      "out_file": "sfx_water_lap.ogg",
+      "use": "溪边环境",
+      "layer": "场景",
+      "quality": "sourced",
+      "src_file": "mixkit2 id=1784 River shore with crickets ambience.wav",
+      "licenses": [
+        "Mixkit Free License"
+      ],
+      "author": "Mixkit / Envato",
+      "url": "https://mixkit.co/free-sound-effects/stream/",
+      "size_kb": 6.6,
+      "note": "源 37.0s 取中段 14s 循环；转码 -24.3 LUFS / 峰值 -8.2 dBTP"
+    },
+    {
+      "key": "sfx_tide_rising",
+      "out_file": "sfx_tide_rising.ogg",
+      "use": "潮水上涨（占位）",
+      "layer": "场景",
+      "quality": "placeholder",
+      "pack": "kenney-impact-sounds",
+      "src_file": "impactGeneric_light_003.ogg",
+      "licenses": [
+        "CC0 1.0"
+      ],
+      "author": "Kenney",
+      "url": "https://kenney.nl/assets/impact-sounds",
+      "size_kb": 5.7
+    },
+    {
+      "key": "sfx_wave_surge",
+      "out_file": "sfx_wave_surge.ogg",
+      "use": "浪涌（占位）",
+      "layer": "场景",
+      "quality": "placeholder",
+      "pack": "kenney-impact-sounds",
+      "src_file": "impactWood_heavy_000.ogg",
+      "licenses": [
+        "CC0 1.0"
+      ],
+      "author": "Kenney",
+      "url": "https://kenney.nl/assets/impact-sounds",
+      "size_kb": 6.1
+    },
+    {
+      "key": "sfx_pottery_wheel",
+      "out_file": "sfx_pottery_wheel.ogg",
+      "use": "制陶转盘（占位）",
+      "layer": "场景",
+      "quality": "placeholder",
+      "pack": "kenney-impact-sounds",
+      "src_file": "impactSoft_medium_002.ogg",
+      "licenses": [
+        "CC0 1.0"
+      ],
+      "author": "Kenney",
+      "url": "https://kenney.nl/assets/impact-sounds",
+      "size_kb": 5.2
+    },
+    {
+      "key": "sfx_clay_slap",
+      "out_file": "sfx_clay_slap.ogg",
+      "use": "拍印（占位）",
+      "layer": "场景",
+      "quality": "placeholder",
+      "pack": "kenney-impact-sounds",
+      "src_file": "impactWood_medium_002.ogg",
+      "licenses": [
+        "CC0 1.0"
+      ],
+      "author": "Kenney",
+      "url": "https://kenney.nl/assets/impact-sounds",
+      "size_kb": 6.5
+    },
+    {
+      "key": "sfx_ivory_chisel",
+      "out_file": "sfx_ivory_chisel.ogg",
+      "use": "象牙雕刻（占位）",
+      "layer": "场景",
+      "quality": "placeholder",
+      "pack": "kenney-impact-sounds",
+      "src_file": "impactMining_002.ogg",
+      "licenses": [
+        "CC0 1.0"
+      ],
+      "author": "Kenney",
+      "url": "https://kenney.nl/assets/impact-sounds",
+      "size_kb": 11.0
+    },
+    {
+      "key": "sfx_bone_knife",
+      "out_file": "sfx_bone_knife.ogg",
+      "use": "骨器加工（占位）",
+      "layer": "场景",
+      "quality": "placeholder",
+      "pack": "kenney-impact-sounds",
+      "src_file": "impactMining_000.ogg",
+      "licenses": [
+        "CC0 1.0"
+      ],
+      "author": "Kenney",
+      "url": "https://kenney.nl/assets/impact-sounds",
+      "size_kb": 11.8
+    },
+    {
+      "key": "sfx_ritual_drum",
+      "out_file": "sfx_ritual_drum.ogg",
+      "use": "祭祀鼓",
+      "layer": "场景",
+      "quality": "sourced",
+      "src_file": "mixkit2 id=549 Deep cinematic subtle drum impact.wav",
+      "licenses": [
+        "Mixkit Free License"
+      ],
+      "author": "Mixkit / Envato",
+      "url": "https://mixkit.co/free-sound-effects/drum/",
+      "size_kb": 15.2,
+      "note": "转码 -21.2 LUFS / 峰值 -3.0 dBTP（瞬态密集，受峰值限制未达 -18 目标）"
+    },
+    {
+      "key": "sfx_stone_stack",
+      "out_file": "sfx_stone_stack.ogg",
+      "use": "垒石堵口（占位）",
+      "layer": "场景",
+      "quality": "placeholder",
+      "pack": "kenney-impact-sounds",
+      "src_file": "impactPunch_heavy_002.ogg",
+      "licenses": [
+        "CC0 1.0"
+      ],
+      "author": "Kenney",
+      "url": "https://kenney.nl/assets/impact-sounds",
+      "size_kb": 8.8
+    },
+    {
+      "key": "sfx_wind_gale",
+      "out_file": "sfx_wind_gale.ogg",
+      "use": "风暴（占位）",
+      "layer": "场景",
+      "quality": "placeholder",
+      "pack": "kenney-impact-sounds",
+      "src_file": "impactGeneric_light_000.ogg",
+      "licenses": [
+        "CC0 1.0"
+      ],
+      "author": "Kenney",
+      "url": "https://kenney.nl/assets/impact-sounds",
+      "size_kb": 5.7
+    },
+    {
+      "key": "sfx_bone_flute",
+      "out_file": "sfx_bone_flute.ogg",
+      "use": "骨哨吹奏（剧情 23_ch_dusk.rpy:56 明写'不是敲的，是吹的'）",
+      "layer": "场景",
+      "quality": "missing",
+      "licenses": [],
+      "author": "",
+      "url": "",
+      "note": "**待补**：用户已下载 freesound_community-sheepbone-flute-88875.mp3，但授权无法自证（文件名末尾数字不是 sound id），暂不装。"
+    },
+    {
+      "key": "sfx_rain_loop",
+      "out_file": "sfx_rain_loop.ogg",
+      "use": "雨声底噪（章节环境音，loop=True）",
+      "layer": "场景",
+      "quality": "final",
+      "pack": "opengameart-rain-gutter-loop",
+      "src_file": "rain-gutter-loop_0.mp3",
+      "licenses": [
+        "CC0 1.0"
+      ],
+      "author": "Ogrebane",
+      "url": "https://opengameart.org/node/4018",
+      "size_kb": 734.0,
+      "processed": "2026-10-02 峰值归一 -0.54 -> -3 dBFS；**未做交叉淡化**（实测源文件首尾 diff 0.67 dB、样本跳变 0.0004，本就是无缝循环）"
+    }
+  ],
+  "audit_note": "2026-10-01 实测：dBTP>0 不等于削波（MP3 解码过冲会合法超标），真削波要看波形平顶。详见日志 2026-10-01_X_*.md。 | 2026-10-02: 新增 sfx_rain_loop（OpenGameArt CC0，与现有 Kenney CC0 同许可不同来源）"
+}

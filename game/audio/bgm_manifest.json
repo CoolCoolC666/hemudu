@@ -1,0 +1,311 @@
+[
+  {
+    "key": "bgm_main",
+    "no": "02",
+    "slot": "主菜单/标题",
+    "title": "Contemplation",
+    "src_file": "02_Contemplation.mp3",
+    "out_file": "bgm_main.ogg",
+    "src_mb": 2.29,
+    "out_mb": 2.16,
+    "duration": "2:00",
+    "source_audio": "mp3 44100Hz stereo",
+    "licenses": [
+      "CC0"
+    ],
+    "url": "https://opengameart.org/content/contemplation-0",
+    "author": ""
+  },
+  {
+    "key": "bgm_prologue",
+    "no": "07",
+    "slot": "序章·现代展厅",
+    "title": "idle chambers",
+    "src_file": "07_idle chambers.mp3",
+    "out_file": "bgm_prologue.ogg",
+    "src_mb": 2.2,
+    "out_mb": 2.6,
+    "duration": "1:55",
+    "source_audio": "mp3 44100Hz stereo",
+    "licenses": [
+      "CC-BY 3.0",
+      "CC0"
+    ],
+    "url": "https://opengameart.org/content/idle-chambers",
+    "author": ""
+  },
+  {
+    "key": "bgm_dawn_field",
+    "no": "03",
+    "slot": "清晨·农耕",
+    "title": "First Light Particles",
+    "src_file": "03_First Light Particles – CC0 Atmospheric Piano_Ambient Track.mp3",
+    "out_file": "bgm_dawn_field.ogg",
+    "src_mb": 2.63,
+    "out_mb": 2.6,
+    "duration": "2:11",
+    "source_audio": "mp3 48000Hz stereo",
+    "licenses": [
+      "CC0"
+    ],
+    "url": "https://opengameart.org/content/first-light-particles-%E2%80%93-cc0-atmospheric-pianoambient-track",
+    "author": ""
+  },
+  {
+    "key": "bgm_dawn_river",
+    "no": "09",
+    "slot": "清晨·渔猎",
+    "title": "Forest Ambience",
+    "src_file": "09_Forest Ambience.mp3",
+    "out_file": "bgm_dawn_river.ogg",
+    "src_mb": 0.68,
+    "out_mb": 1.07,
+    "duration": "0:44",
+    "source_audio": "mp3 48000Hz stereo",
+    "licenses": [
+      "CC0"
+    ],
+    "url": "https://opengameart.org/content/forest-ambience",
+    "author": ""
+  },
+  {
+    "key": "bgm_noon_pottery",
+    "no": "08",
+    "slot": "正午·制陶",
+    "title": "Mystical Piano",
+    "src_file": "08_Mystical Piano.mp3",
+    "out_file": "bgm_noon_pottery.ogg",
+    "src_mb": 3.75,
+    "out_mb": 2.15,
+    "duration": "1:38",
+    "source_audio": "mp3 44100Hz stereo",
+    "licenses": [
+      "CC0"
+    ],
+    "url": "https://opengameart.org/content/mystical-piano",
+    "author": ""
+  },
+  {
+    "key": "bgm_noon_ivory",
+    "no": "01",
+    "slot": "正午·溪边",
+    "title": "Underwater Theme II",
+    "src_file": "01_Underwater Theme II.mp3",
+    "out_file": "bgm_noon_ivory.ogg",
+    "src_mb": 4.8,
+    "out_mb": 4.61,
+    "duration": "3:29",
+    "source_audio": "mp3 44100Hz stereo",
+    "licenses": [
+      "CC0"
+    ],
+    "url": "https://opengameart.org/content/underwater-theme-ii",
+    "author": ""
+  },
+  {
+    "key": "bgm_dusk",
+    "no": "04",
+    "slot": "黄昏",
+    "title": "Sunset Plains",
+    "src_file": "04_Sunset Plains.mp3",
+    "out_file": "bgm_dusk.ogg",
+    "src_mb": 7.55,
+    "out_mb": 6.42,
+    "duration": "5:29",
+    "source_audio": "mp3 48000Hz stereo",
+    "licenses": [
+      "CC0"
+    ],
+    "url": "https://opengameart.org/content/sunset-plains",
+    "author": ""
+  },
+  {
+    "key": "bgm_return",
+    "no": "06",
+    "slot": "返程/文物志",
+    "title": "The Budding of Consciousness",
+    "src_file": "06_The Budding of Consciousness – CC0 Ambient _ Minimalist Them.mp3",
+    "out_file": "bgm_return.ogg",
+    "src_mb": 4.38,
+    "out_mb": 4.13,
+    "duration": "3:43",
+    "source_audio": "mp3 48000Hz stereo",
+    "licenses": [
+      "CC0"
+    ],
+    "url": "https://opengameart.org/content/the-budding-of-consciousness-%E2%80%93-cc0-ambient-minimalist-theme-yoiyami-blue-series-%E2%80%93-no4",
+    "author": ""
+  },
+  {
+    "key": "bgm_village_dawn",
+    "out_file": "bgm_village_dawn.ogg",
+    "use": "第一日 · 清晨村口（插段）",
+    "src_file": "bgm_village_dawn.mp3",
+    "licenses": [
+      "版权归作者（AI 生成）"
+    ],
+    "author": "蓝天上CC畅",
+    "ai_tool": "minimax 工具",
+    "dur": 69.5,
+    "size_kb": 915.7,
+    "note": "AI 生成物，**不标 CC0**；峰值已归一到 -3.0 dBFS"
+  },
+  {
+    "key": "bgm_pottery",
+    "out_file": "bgm_pottery.ogg",
+    "use": "第二日 · 制陶作坊（插段）",
+    "src_file": "bgm_pottery.mp3",
+    "licenses": [
+      "版权归作者（AI 生成）"
+    ],
+    "author": "蓝天上CC畅",
+    "ai_tool": "minimax 工具",
+    "dur": 46.7,
+    "size_kb": 623.6,
+    "note": "AI 生成物，**不标 CC0**；峰值已归一到 -3.0 dBFS"
+  },
+  {
+    "key": "bgm_ritual",
+    "out_file": "bgm_ritual.ogg",
+    "use": "第三日 · 祭祀准备（插段）",
+    "src_file": "bgm_ritual.mp3",
+    "licenses": [
+      "版权归作者（AI 生成）"
+    ],
+    "author": "蓝天上CC畅",
+    "ai_tool": "minimax 工具",
+    "dur": 45.1,
+    "size_kb": 580.3,
+    "note": "AI 生成物，**不标 CC0**；峰值已归一到 -3.0 dBFS"
+  },
+  {
+    "key": "bgm_tide_surge",
+    "out_file": "bgm_tide_surge.ogg",
+    "use": "第三日 · 潮水涌入（插段）",
+    "src_file": "bgm_tide_surge.mp3",
+    "licenses": [
+      "版权归作者（AI 生成）"
+    ],
+    "author": "蓝天上CC畅",
+    "ai_tool": "minimax 工具",
+    "dur": 40.0,
+    "size_kb": 575.6,
+    "note": "AI 生成物，**不标 CC0**；峰值已归一到 -3.0 dBFS",
+    "variants_of": "bgm_tide_surge (原 40.0s)"
+  },
+  {
+    "key": "bgm_storm",
+    "out_file": "bgm_storm.ogg",
+    "use": "第四日 · 风雨（插段）",
+    "src_file": "bgm_storm.mp3",
+    "licenses": [
+      "版权归作者（AI 生成）"
+    ],
+    "author": "蓝天上CC畅",
+    "ai_tool": "minimax 工具",
+    "dur": 19.7,
+    "size_kb": 262.4,
+    "note": "AI 生成物，**不标 CC0**；峰值已归一到 -3.0 dBFS"
+  },
+  {
+    "key": "bgm_museum_hall",
+    "out_file": "bgm_museum_hall.ogg",
+    "use": "主菜单 / 展厅场景",
+    "src_file": "博物馆展厅环境配乐 日光尘影 - 蓝天上CC畅 豆包.mp4",
+    "licenses": [
+      "版权归作者（AI 生成）"
+    ],
+    "author": "蓝天上CC畅",
+    "ai_tool": "豆包",
+    "dur": 65.0,
+    "size_kb": 776.6,
+    "note": "AI 生成物，**不标 CC0**；峰值已归一到 -3.0 dBFS"
+  },
+  {
+    "src_file": "bgm_tide_surge.mp3",
+    "licenses": [
+      "版权归作者（AI 生成）"
+    ],
+    "author": "蓝天上CC畅",
+    "ai_tool": "minimax 工具",
+    "key": "bgm_tide_surge_15s",
+    "out_file": "bgm_tide_surge_15s.ogg",
+    "use": "第三日 · 潮水涌入（插段）★ 当前使用",
+    "dur": 15.0,
+    "note": "原曲 0–15s 裁切 + 0.8s 淡出。实测 24.6–26.1s 是 -48~-57 dB 的近静音缝（两段素材拼接点），13s 起音色已明显变亮（明亮度 0.25→0.41）；25s 之后是另一条素材。用户听感取 15s。AI 生成物，**不标 CC0**",
+    "size_kb": 211.0,
+    "variants_of": "bgm_tide_surge (原 40.0s)"
+  },
+  {
+    "src_file": "bgm_tide_surge.mp3",
+    "licenses": [
+      "版权归作者（AI 生成）"
+    ],
+    "author": "蓝天上CC畅",
+    "ai_tool": "minimax 工具",
+    "key": "bgm_tide_surge_25s",
+    "out_file": "bgm_tide_surge_25s.ogg",
+    "use": "第三日 · 潮水涌入（插段）· 备用方案：裁到客观拼接缝",
+    "dur": 25.0,
+    "note": "裁到 25.0s + 0.8s 淡出，正好停在静音缝起点，切口最干净。若实机听 15s 版仍觉得收得太急，换这一版：改 15_system.rpy 的 AI_CUE_DUR 与 25_ch_tide.rpy 的 pause 即可。AI 生成物，**不标 CC0**",
+    "size_kb": 370.3,
+    "variants_of": "bgm_tide_surge (原 40.0s)"
+  },
+  {
+    "src_file": "bgm_tide_surge.mp3",
+    "licenses": [
+      "版权归作者（AI 生成）"
+    ],
+    "author": "蓝天上CC畅",
+    "ai_tool": "minimax 工具",
+    "key": "bgm_tide_surge_atten",
+    "out_file": "bgm_tide_surge_atten.ogg",
+    "use": "第三日 · 潮水涌入（插段）· 备用方案：不裁，25s 后大幅衰减",
+    "dur": 40.0,
+    "note": "保留全部 40s，25s 起逐秒衰减到 0.12 倍（-18.4 dB）。实测 25s 之前与原曲漂移仅 0.00–0.05 dB，原曲分毫未动。保住 40 秒的压迫长度但把违和段压下去。AI 生成物，**不标 CC0**",
+    "size_kb": 591.3,
+    "variants_of": "bgm_tide_surge (原 40.0s)"
+  },
+  {
+    "key": "bgm_gift_he",
+    "out_file": "bgm_gift_he.ogg",
+    "src_file": "农闲午光 - 豆包.mp4",
+    "title": "农闲午光",
+    "author": "蓝天上CC畅（豆包生成）",
+    "licenses": [
+      "版权归作者（AI 生成）"
+    ],
+    "url": "",
+    "duration": "2:20",
+    "slot": "赠礼 · 禾（稻田）",
+    "note": "原曲 -11.7 LUFS，比游戏基准 -18 响 6dB，已 loudnorm 归一。"
+  },
+  {
+    "key": "bgm_gift_yu",
+    "out_file": "bgm_gift_yu.ogg",
+    "src_file": "夜水生待 - 豆包.mp4",
+    "title": "夜水生待",
+    "author": "蓝天上CC畅（豆包生成）",
+    "licenses": [
+      "版权归作者（AI 生成）"
+    ],
+    "url": "",
+    "duration": "1:35",
+    "slot": "赠礼 · 羽（浅滩）",
+    "note": "原曲 -12.0 LUFS，已 loudnorm 归一到 -18。"
+  },
+  {
+    "key": "bgm_gift_si",
+    "out_file": "bgm_gift_si.ogg",
+    "src_file": "木间晨光 - 豆包.mp4",
+    "title": "木间晨光",
+    "author": "蓝天上CC畅（豆包生成）",
+    "licenses": [
+      "版权归作者（AI 生成）"
+    ],
+    "url": "",
+    "duration": "5:17",
+    "slot": "赠礼 · 耜（作坊）",
+    "note": "原曲 -12.3 LUFS，已 loudnorm 归一到 -18。⚠ 5:17 / 4.9MB 是三首里最重的，而赠礼对话只有约 20 秒 —— 若要压包体可裁到 90 秒。"
+  }
+]

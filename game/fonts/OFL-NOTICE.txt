@@ -1,0 +1,6 @@
+﻿Noto Sans SC (Simplified Chinese)
+Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
+Copyright 2019-2024 The Noto Project Authors (https://github.com/notofonts/noto-cjk)
+
+本目录字体以 SIL Open Font License, Version 1.1 授权，可随游戏一同分发。
+许可证全文见 OFL.txt。引用/改编请保留版权与许可声明。
