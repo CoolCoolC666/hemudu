@@ -10,7 +10,7 @@
 
 - **工程根**：`E:\000~\renpy_projects\hemudu`
 - **引擎**：Ren'Py 8.5.3（SDK：`E:\000~\renpy-8.5.3-sdk`）
-- **当前版本**：`0.1.0-demo`
+- **当前版本**：`1.1.4-demo`
 - **委托 / 策划**：映月 Moonlight
 
 ## ★ 文档落点（易错，务必先看这一节）
@@ -163,11 +163,45 @@ AF 篇与 AG 篇各有一次「模拟器与引擎对不上」，**两次都是�
 - **配色常量只在 `05_theme.rpy` 定义**，其他文件只引用。
 - **字体**：Noto Sans SC（SIL OFL 1.1，可随包分发）。
   不用系统楷体，避免打包微软字体的授权问题。
-- **`game/audio/` 已有 8 首 BGM + 15 个音效。**
-  BGM（`game/audio/*.ogg`）：`bgm_main` / `bgm_prologue` / `bgm_dawn_field` /
-  `bgm_dawn_river` / `bgm_noon_pottery` / `bgm_noon_ivory` / `bgm_dusk` / `bgm_return`。
-  音效（`game/audio/sfx/*.ogg`，15 个）：场景声 + UI 反馈音。
+- **`game/audio/` 现有 20 首 BGM + 16 条音效 + 202 条配音。**
+  BGM（`game/audio/*.ogg`，20 个）：OpenGameArt 8 首（`bgm_main` / `bgm_prologue` /
+  `bgm_dawn_field` / `bgm_dawn_river` / `bgm_noon_pottery` / `bgm_noon_ivory` /
+  `bgm_dusk` / `bgm_return`）+ 项目自建 12 首（`bgm_village_dawn` / `bgm_pottery` /
+  `bgm_ritual` / `bgm_storm` / `bgm_museum_hall` / `bgm_tide_surge` 及其 15s/25s/atten 变体 /
+  `bgm_gift_he|yu|si`）。
+  音效（`game/audio/sfx/*.ogg`，16 个）：场景声 + UI 反馈音。
   ⚠ 2026-10-02 订正：本条原写「目前为空（无 BGM / 音效）」，自 I 篇接入音频后已过期。
+  ⚠ 2026-11-11 订正：本条原写「8 首 BGM + 15 个音效」，实为 20 首 BGM + 16 条音效。
+- **配音在 `game/audio/voice/`（不是 `game/voice/`），现有 202 条 ogg（5.7 MB）。**
+  角色分布：禾 he 57 / 耜 se 82 / 羽 yu 63。素材库副本在
+  `配音任务包_三角色_2026-10-09/当前发行版_202句参考/`（同一批文件）。
+  机制（见 `game/code/45_voice.rpy`）：文件名 = `<role>_<sha1(role|台词) 前10位>.ogg`，
+  **内容寻址**，与出现顺序无关（赠礼表顺序由玩家决定，按序号编号必然串词）；
+  挂钩在 `Character.__call__` 上，正文与赠礼表走同一入口，**不需要改任何一句台词**；
+  找不到文件则**静默跳过**，少一句配音只是没声音，不会崩游戏。
+  **旁白与「我」不配**（2026-10-05 用户拍板），所以旁白是一条全新轨道。
+  ⚠ 断言「工程无配音」前先按扩展名全量扫 `game/audio/`——目录名别靠猜。
+- **自动播放有节奏分级（2026-12-03 CS2 篇新增）。**
+  `game/code/49b_afm_pacing.rpy` 包了 `SayBehavior.set_text` / `config.afm_callback` /
+  `Character.__call__` 三处，按「场景卡 / 旁白 / 情绪句 / 普通对白」给不同停留时长。
+  **没改任何一句台词**——往台词里插 `{w}` 会改 `sha1(角色|台词)`，202 条配音会全部失联。
+  ⚠ 改 `AFM_SHOTS` 系数后**必须重跑 `test full_run` 并重新换算实测时长**：
+  系数乘在 `(afm_bonus + 字数)` 上，不是乘在字数上，直觉不可靠
+  （第一版直接把全片拉到 40 分钟）。
+  ⚠ 配音后那拍留白（tail）**只对本句有配音文件、或类别是场景卡时生效**。
+  无差别 tail 会让「没播过东西就放行」的契约失效，`test afm_waits_for_voice` 会红。
+  详见 `日志/2026-12-03_CS2_自动播放电影节奏.md`。
+- **手机变体要单独验，不能默认「桌面能跑手机就能跑」（2026-12-03 CS3 篇）。**
+  `screens.rpy` 的 `variant "small"` 段引用 `gui/phone/` 下 12 类控件，
+  但项目原先只放了 6 个文件 —— 手机变体一开就抛
+  `DynamicImage ... could not find image`，玩家看到的是报错页。
+  现已用主皮肤同名文件补齐 `phone/{button,bar,scrollbar,slider}`。
+  ⚠ **改了任何 gui 资源或 `screens.rpy` 的 variant 段，必须跑一次**
+  `RENPY_VARIANT='touch small'` 下的 `test mobile_ui_shot`
+  （PC 上就能模拟手机变体，见 `日志/2026-12-03_CS3_安卓界面适配.md` §5）。
+  ⚠ 手机不显示「窗口尺寸 / 窗口 / 全屏」——判据是 `MOBILE_UI`（`42_display_settings.rpy`）。
+  ⚠ apk 构建用 `launcher android_build`，**JDK 必须 21**（本机默认 26 没验），
+  `distribute --package android` 只做分发、不出 apk。
 - **音频通道必须显式注册（2026-10-02 AH 篇新增，踩过坑）。**
   Ren'Py 引擎只在 `renpy/common/00mixers.rpy`（**引擎自带文件，不是本项目的**）
   注册 8 个**数字**通道并给 `music`/`voice`/`sound` 三个**名字**做别名 ——
@@ -212,3 +246,15 @@ AF 篇与 AG 篇各有一次「模拟器与引擎对不上」，**两次都是�
    提前讲会泄掉「为什么只有你能看见文物」的底。见 `日志\2026-10-02_AF_*.md` §六·1。
 5. 禾的立绘仍带「豆包AI生成」水印
 6. 整理 Wikimedia 文物图的作者 / 来源 / 授权署名
+
+## 宣传片（课程作业物料）
+
+- **宣传片 1（长版 75s）**：脚本依据 `宣传片加长版.docx`。
+  可行性报告：`素材库/报告/河姆渡视觉小说_长版宣传片可行性报告_2026-11-11.md`（+docx）。
+  粗剪 v1：`素材库/宣传片素材/宣传片_河姆渡_长版_粗剪_v1.mp4`（1920x1080 / 30fps / 75.000s / 2250 帧）；
+  剪辑说明与旁白字幕在 `素材库/宣传片素材/长版粗剪/`。
+  旁白口径：**只出字不配音**（用户 2026-11-11 拍板，来自「我」的旁白一律用字幕）。
+- **宣传片 2（主题待命名）**：用户计划沿用宣传片 1 的设计编排，**整体换一种风格（拟「手书」）**，
+  **提示词与编排由用户自己写**，再把编排转告给 Agent 执行落地。
+  → 未拿到编排前**不要自作主张生成画面或写提示词**。
+

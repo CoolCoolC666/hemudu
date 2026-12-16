@@ -97,8 +97,42 @@ style frame:
 
 screen say(who, what):
 
+    ## [CS 篇 2026-10-14] 谁在说话，框内左侧就显示谁的头像。
+    ##   取值由 51_say_closeup.rpy 的 say_closeup_image() 从 `_last_say_who` 推出：
+    ##   四个角色（我 / 禾 / 羽 / 耜）各自开口 -> 自己那张头肩裁切图；
+    ##   旁白（who 为 None）-> None -> 不出图。
+    ##
+    ##   ⚠ 这是**新增**的一层，和舞台上的原特写（`show fig_*_close at fig_center`
+    ##     + `with dissolve`，7 对，手写在剧情里）**互不影响**：那条路一个字没动。
+    ##
+    ##   ⚠ 用 screen 局部变量而不是在每个 add 里重复调用：
+    ##     下面还要判 None，重复调用等于同一件事算两遍。
+    $ _bust = say_closeup_image()
+
     window:
         id "window"
+
+        ## 【为什么能放在 window 里】官方 screen_special.html#say：
+        ##   window「conventionally contains the who and what text」，
+        ##   且该页开头写明 say 屏就是留给扩展用的。
+        ## 【为什么不与姓名/正文打架】框内 0~360px 是空白带
+        ##   （姓名框从 gui.name_xpos = 240 x 1.5 = 360 起）。
+        ## ⚠ 必须照抄 SideImage 那行的 small 守卫 —— 手机变体下
+        ##   gui.dialogue_xpos = 135、正文宽 1650，几乎占满整框，
+        ##   不守卫会直接压住正文。
+        if _bust is not None and not renpy.variant("small"):
+            ## id 是给用例用的：`renpy.get_displayable("say", "closeup")`
+            ## 能按它查到真屏里到底挂没挂这件立绘（结构级断言，不是读源码）。
+            add _bust:
+                id "closeup"
+                xanchor 0.5
+                xpos gui.scale(150)
+                ## 顶对齐而不是居中：框高 277，但底部约 80px 被**快捷菜单栏**
+                ## （回退/历史/快进/自动/保存…）压住，居中会让立绘下缘
+                ## 探到快捷栏上（实测截图确认过）。
+                ## ⚠ ypos 与 yalign 互斥，不能同时写；不写 yalign 时
+                ##   yanchor 默认就是 0.0（顶边），所以只给 ypos。
+                ypos gui.scale(8)
 
         if who is not None:
 

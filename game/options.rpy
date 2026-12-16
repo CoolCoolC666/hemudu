@@ -108,7 +108,7 @@ define config.layers = [
     "overlay",       ## 最上（notify 等）
 ]
 
-define config.version = "1.0.16-demo"
+define config.version = "1.1.4-demo"
 
 
 ## Text that is placed on the game's about screen. Place the text between
@@ -462,3 +462,35 @@ init python:
 
     config.window_title = "%s · v%s" % (
         config.name, config.version.split("-")[0])
+
+
+## ---- [2026-10-14] 截图回归：测试态关掉页名输入框的闪烁光标 ----------------
+##
+##  【现象】`14_save_folder_link` 基线与实机差**一根 1px 竖线**
+##  （x=1238, y=199-234，颜色 (158,59,50) = `gui.accent_color` #9E3B32）。
+##
+##  【那不是抗锯齿噪声，是一个真元素】文件页名在 stock gui 里就是个 `input`
+##  （`screens.rpy:703` `input:` / `value page_name_value`）。
+##  `Input` 有焦点时把 caret **内联插进文字流**
+##  （renpy/display/behavior.py:1549-1554），caret 本体是
+##  `Solid(xysize=(1, preferences.font_size))`（同文件 1485 行）
+##  —— 正好 1px 宽、一个字号高，贴在最后一个字右侧、上下还略微出头。
+##
+##  【为什么会飘】`config.input_caret_blink` 引擎默认 **1.0**
+##  （renpy/config.py:1223），只有声明版本 <= 7.4.6 的项目
+##  才被 `00compat.rpy:167` 关掉。→ caret 约每 2 秒只亮其中 0.5 秒，
+##  **截图落在哪个相位与界面内容毫无关系**。
+##  同屏的 `12_load_zh` 基线就没录到它、`14_save_folder_link` 录到了 ——
+##  两张基线都是把相位冻住了，**谁都可能翻**。
+##
+##  【为什么只在 test 态关，而不是全局关】
+##  这是**测试夹具**问题，不是产品问题：玩家看到的闪烁光标是真行为，
+##  不该为了截图把它改掉；但一个 1Hz 动画**任何基线都表示不了**，
+##  必须先中立化再截。判据用 `renpy.game.args.command == "test"`
+##  —— rpytest 是 `register_command("test", ...)` 注册的
+##  （renpy/test/testexecution.py:1022），打包后的 `run` 态取不到这个值。
+init python:
+
+    _afm_cmd = getattr(getattr(renpy.game, "args", None), "command", None)
+    if _afm_cmd == "test":
+        renpy.config.input_caret_blink = False

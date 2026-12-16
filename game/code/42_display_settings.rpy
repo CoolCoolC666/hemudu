@@ -223,10 +223,26 @@ init 0 python:
 
     _display_restored = False
 
+    ## 【安卓/手机：窗口尺寸整套是桌面概念】
+    ##   `renpy.set_physical_size()` 改的是**窗口化**下的窗口像素；
+    ##   手机上应用是系统托管的整屏，没有"窗口"这回事，
+    ##   调它要么无效、要么在部分机型上直接抛异常。
+    ##   所以：
+    ##     · 设置界面里的「窗口尺寸」整块不显示
+    ##     · 「窗口 / 全屏」两个开关不显示
+    ##     · 启动时的尺寸恢复钩子直接跳过
+    ##   判据用 `renpy.variant("touch")`（手机与平板都算），
+    ##   它在 init 前就由引擎定好了（main.py:158 读 RENPY_VARIANT）。
+    MOBILE_UI = renpy.variant("touch") or renpy.variant("small")
+
     def _restore_display_on_boot():
         """恢复玩家上次选的窗口尺寸。**幂等**：已恢复过就直接返回。"""
         global _display_restored
         if _display_restored:
+            return
+        if MOBILE_UI:
+            ## 手机上不碰物理尺寸，也不要念一句会误导的日志
+            _display_restored = True
             return
         s = saved_window_size()
         if not s:
@@ -373,19 +389,22 @@ screen preferences():
             ##   两列 grid 的宽度会把 hbox 撑爆，
             ##   栈顶停在 `layout.py:547 add`（布局溢出）→ 整个界面打不开。
             ##   宽度大的区块一律整行独占。
-            use display_size_picker
-
-            null height (gui.pref_spacing * 2)
+            ##
+            ## 手机上整块不出现：没有"窗口"可调，摆出来只是让玩家点了没反应。
+            if not MOBILE_UI:
+                use display_size_picker
+                null height (gui.pref_spacing * 2)
 
             ## ---- 第二行：显示 / 快进 ----
             hbox:
                 box_wrap True
 
-                vbox:
-                    style_prefix "radio"
-                    label _("显示")
-                    textbutton _("窗口") action Preference("display", "window")
-                    textbutton _("全屏") action Preference("display", "fullscreen")
+                if not MOBILE_UI:
+                    vbox:
+                        style_prefix "radio"
+                        label _("显示")
+                        textbutton _("窗口") action Preference("display", "window")
+                        textbutton _("全屏") action Preference("display", "fullscreen")
 
                 vbox:
                     style_prefix "check"
